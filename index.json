@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Tezhan Vanguard Plugin Index",
+    "zh": "特战先锋插件索引"
+  },
+  "description": {
+    "en": "DSH plugin index for Tezhan Vanguard, published by jasmine.",
+    "zh": "由 jasmine 发布的 DeepSeek Harness 特战先锋插件索引。"
+  },
+  "plugins": [
+    {
+      "name": "@local/dsh-tezhan-xianfeng",
+      "title": {
+        "en": "Tezhan Vanguard",
+        "zh": "特战先锋"
+      },
+      "description": {
+        "en": "A solo-expert task system for DeepSeek Harness: one Tezhan expert handles triage, planning, execution, self-review, adjudication, and delivery through a controlled DAG, a local capability catalog with approval gates, automatic concurrency, a live mission dashboard, and auditable archives.",
+        "zh": "面向 DeepSeek Harness 的单专家任务系统：由唯一特战专家完成诊断、规划、执行、自检、裁决与交付，提供受控 DAG、带审批门的本地能力目录、自动并发、实时任务看板与可审计档案。"
+      },
+      "icon": "icon.svg",
+      "author": "jasmine",
+      "homepage": "https://github.com/zdy1556142930/dsh-tezhan-xianfeng-zh#readme",
+      "repository": {
+        "url": "https://github.com/zdy1556142930/dsh-tezhan-xianfeng-zh"
+      },
+      "versions": [
+        {
+          "version": "0.2.0-rc.8",
+          "publishTimestamp": 1798726734,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/zdy1556142930/dsh-tezhan-xianfeng-zh",
+            "commit": "37812c7dbc8f829fa78f7821a4193ef69caca956"
+          }
+        }
+      ]
+    }
+  ]
+}
