@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "title": "自进化能力包（外部适配 + 原生内核）",
+  "updatedAt": "2026-12-28",
+  "nativeEngine": "lib/evolution.mjs",
+  "description": "总裁智囊团 / 特战先锋安装后自带原生自进化内核：空闲时从本机历史任务统计中学习，仅做低资源确定性优化，带基线回归回滚；外部仓库作为可审计的适配器/能力包登记在此，并通过内置目录按需安装到工作区技能或任务隔离运行时，不会在插件激活时自动启动或常驻。",
+  "policy": {
+    "scheduling": "原生内核默认在最后一次任务活动 10 分钟后、且无活动任务、CPU≤20%、可用内存≥20% 且≥1024MB 时检查；定时器 unref，不阻止宿主退出。",
+    "storage": "经验/规则/快照/备份默认保存在插件目录 evolution/（可用环境变量 ZONGCAI_EVOLUTION_DIR / TEZHAN_EVOLUTION_DIR 或配置 evolutionDir 修改），不写入静态发布 ZIP。",
+    "autoUpdate": "更新包必须通过 SHA-256、包名/版本检查，并运行 doctor 与完整测试。默认仅空闲检查，不自动下载/覆盖；可配置 autoStageUpdates/autoApplyUpdates 开启，应用后需重启 DSH，可回滚最近备份。",
+    "safety": "只记录任务统计，不记录任务正文、密钥、附件或模型回复；外部仓库不因登记而自动执行，许可证不清/限制性许可仅作为参考。"
+  },
+  "repos": [
+    {
+      "kitId": "harness-self-evolution",
+      "name": "harness-self-evolution (MoonBit)",
+      "repo": "Across2005/harness-self-evolution",
+      "url": "https://mooncakes.io/docs/Across2005/harness-self-evolution@0.3.8",
+      "license": "MIT",
+      "role": "MOONCAKES_DSH_EVOLUTION_ADAPTER",
+      "catalogId": null,
+      "integration": "reference-only",
+      "notes": "GitHub 仓库 404；作者在 Mooncakes 发布 MoonBit 原生 DSH 自进化 stdio MCP 插件。登记为外部参考适配器，原生内核提供等价的本机空闲学习能力；如需该 MCP 插件请按 Mooncakes 官方说明人工安装并审阅。"
+    },
+    {
+      "kitId": "self-iteration-forge",
+      "name": "Self-Iteration Forge",
+      "repo": "csiroqa/self-iteration-forge",
+      "url": "https://github.com/csiroqa/self-iteration-forge",
+      "license": "MIT",
+      "role": "ITERATION_LOOP_REFERENCE",
+      "catalogId": "csiroqa--self-iteration-forge",
+      "integration": "source-on-demand",
+      "notes": "源代码型自迭代框架；目录中按固定提交下载到任务隔离 vendor 供审阅，不自动执行。"
+    },
+    {
+      "kitId": "dsh-self-evolve",
+      "name": "dsh-self-evolve",
+      "repo": "jianghuife/dsh-self-evolve",
+      "url": "https://github.com/jianghuife/dsh-self-evolve",
+      "license": "MIT",
+      "role": "DSH_SELF_EVOLVE_REFERENCE",
+      "catalogId": "jianghuife--dsh-self-evolve",
+      "integration": "source-on-demand",
+      "notes": "DSH 自进化参考实现；按需下载源码审阅，不自动执行其安装/运行逻辑。"
+    },
+    {
+      "kitId": "dsh-evolve",
+      "name": "dsh-evolve",
+      "repo": "william-jin-cmu/dsh-evolve",
+      "url": "https://github.com/william-jin-cmu/dsh-evolve",
+      "license": "未检出明确许可证（需人工核验）",
+      "role": "DSH_EVOLVE_REFERENCE",
+      "catalogId": "william-jin-cmu--dsh-evolve",
+      "integration": "reference-only",
+      "notes": "未检出明确许可证，仅参考，不自动安装/分发。"
+    },
+    {
+      "kitId": "dsh-double",
+      "name": "dsh-double / dsh-twin-workflow",
+      "repo": "Junkrat9527/dsh-double",
+      "url": "https://github.com/Junkrat9527/dsh-double",
+      "license": "MIT",
+      "role": "SNAPSHOT_BLUEGREEN_ROLLBACK_SKILL",
+      "catalogId": "skill-dsh-double",
+      "integration": "skill-on-demand",
+      "notes": "快照/预检/蓝绿部署回滚技能，按固定提交安装到当前工作区 .dsh/skills。"
+    },
+    {
+      "kitId": "a-evolve",
+      "name": "A-Evolve",
+      "repo": "A-EVO-Lab/a-evolve",
+      "url": "https://github.com/A-EVO-Lab/a-evolve",
+      "license": "MIT（PyPI 元数据；GitHub 根未检出 LICENSE）",
+      "role": "EVOLUTION_ALGORITHM_LIBRARY",
+      "catalogId": "a-evo-lab--a-evolve",
+      "integration": "python-wheel-on-demand",
+      "notes": "PyPI a-evolve 0.1.0 声明 MIT；目录按受信镜像二进制 wheel 隔离安装到任务目录，不构建 sdist。"
+    },
+    {
+      "kitId": "agentfactory",
+      "name": "AgentFactory",
+      "repo": "zzatpku/AgentFactory",
+      "url": "https://github.com/zzatpku/AgentFactory",
+      "license": "MIT",
+      "role": "SUBAGENT_FACTORY_SKILLS",
+      "catalogId": "skill-zzatpku-agentfactory",
+      "integration": "skill-on-demand",
+      "notes": "把成功任务方案固化为可执行子代理的技能集合；按固定提交安装到工作区技能。"
+    },
+    {
+      "kitId": "gbase",
+      "name": "GBase",
+      "repo": "garyqlin/gbase",
+      "url": "https://github.com/garyqlin/gbase",
+      "license": "MIT",
+      "role": "KNOWLEDGE_BASE_MEMORY", 
+      "catalogId": "garyqlin--gbase",
+      "integration": "python-wheel-on-demand",
+      "notes": "PyPI gbase 0.6.1 MIT；按需隔离安装，不自动写入全局环境。"
+    },
+    {
+      "kitId": "quickagents",
+      "name": "QuickAgents",
+      "repo": "Coder-Beam/Quick-Agents-for-Z.AI-GLM",
+      "url": "https://github.com/Coder-Beam/Quick-Agents-for-Z.AI-GLM",
+      "license": "MIT（PyPI 元数据；GitHub 根未检出 LICENSE）",
+      "role": "FAST_AGENT_RUNTIME",
+      "catalogId": "coder-beam--quickagents",
+      "integration": "python-wheel-on-demand",
+      "notes": "PyPI quickagents 2.25.7 声明 MIT；按需隔离安装。"
+    },
+    {
+      "kitId": "paperthin",
+      "name": "Paperthin",
+      "repo": "LilMGenius/paperthin",
+      "url": "https://github.com/LilMGenius/paperthin",
+      "license": "MIT",
+      "role": "LOW_LEVEL_AGENTIC_DESIGN_PATTERNS",
+      "catalogId": "skill-lilmgenius-paperthin",
+      "integration": "skill-on-demand",
+      "notes": "低层 Agent 设计模式技能集；按固定提交安装到工作区技能。"
+    },
+    {
+      "kitId": "weevolve",
+      "name": "WeEvolve",
+      "repo": "aro-brez/weevolve",
+      "url": "https://github.com/aro-brez/weevolve",
+      "license": "BSL-1.1",
+      "role": "EVOLUTION_FRAMEWORK_REFERENCE",
+      "catalogId": "aro-brez--weevolve",
+      "integration": "reference-only",
+      "notes": "Business Source License 1.1，非 OSI 开源；仅参考，不自动安装/分发。"
+    },
+    {
+      "kitId": "skillopt",
+      "name": "SkillOpt",
+      "repo": "microsoft/SkillOpt",
+      "url": "https://github.com/microsoft/SkillOpt",
+      "license": "MIT",
+      "role": "SKILL_OPTIMIZATION_ENGINE",
+      "catalogId": "microsoft--skillopt",
+      "integration": "python-wheel-on-demand",
+      "notes": "PyPI skillopt 0.2.0 MIT；按需隔离安装，用于离线技能优化与验证。"
+    },
+    {
+      "kitId": "skillopt-sleep",
+      "name": "SkillOpt-Sleep",
+      "repo": "microsoft/SkillOpt",
+      "url": "https://github.com/microsoft/SkillOpt",
+      "license": "MIT",
+      "role": "NIGHTLY_CONSOLIDATION_REFERENCE",
+      "catalogId": "skill-microsoft-skillopt",
+      "integration": "skill-on-demand",
+      "notes": "同一仓库的 skillopt_sleep 子目录/技能；目录以 skill 模式固定提交安装，可选的夜间整固方法参考。原生内核已内置空闲低资源调度。"
+    },
+    {
+      "kitId": "self-evolving-workflow",
+      "name": "Self-Evolving Workflow",
+      "repo": "zhao-wuyan/self-evolving-workflow",
+      "url": "https://github.com/zhao-wuyan/self-evolving-workflow",
+      "license": "MIT",
+      "role": "WORKFLOW_EVOLUTION_SKILLS",
+      "catalogId": "skill-zhaowuyan-self-evolving-workflow",
+      "integration": "skill-on-demand",
+      "notes": "自进化工作流技能集（26 个 SKILL.md）；按固定提交安装所选技能到工作区。"
+    },
+    {
+      "kitId": "awesome-agent-evolution",
+      "name": "awesome-agent-evolution",
+      "repo": "EvoMap/awesome-agent-evolution",
+      "url": "https://github.com/EvoMap/awesome-agent-evolution",
+      "license": "自定义开放内容许可（非 SPDX 标准）",
+      "role": "RESOURCE_CATALOG",
+      "catalogId": "evomap--awesome-agent-evolution",
+      "integration": "reference-only",
+      "notes": "自进化论文/方法资源清单；仅参考。"
+    }
+  ]
+}

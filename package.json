@@ -1,0 +1,70 @@
+{
+  "name": "@local/dsh-tezhan-xianfeng",
+  "version": "0.2.0-rc.8",
+  "private": false,
+  "author": "jasmine",
+  "homepage": "https://github.com/zdy1556142930/dsh-tezhan-xianfeng-zh#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zdy1556142930/dsh-tezhan-xianfeng-zh.git"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "multi-agent",
+    "expert-team"
+  ],
+  "type": "module",
+  "description": "特战先锋 v0.2.0-rc.8：能力目录扩展到852条/742条免费开源，新增SearXNG、Jina Reader、Stagehand、newspaper3k、Mozilla Readability代码包和web-access skill，并把调研/网络搜索/爬虫/网页下载任务加入webPriority优先排序；保留rc.7的max_parallel auto任务画像/硬件护栏/provider级AIMD与rc.6长任务提速、数据缺口容错、安全门；无总裁、只保留一位特战专家。",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "catalog",
+    "cordis.patch.yml",
+    "skills",
+    "locale",
+    "docs",
+    "examples",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "workflow-algorithms.json",
+    "evolution-kit.json",
+    "portable.json",
+    "scripts",
+    "test/validation.test.mjs",
+    "test/coordinator.test.mjs",
+    "test/capabilities.test.mjs",
+    "test/catalog.test.mjs",
+    "test/dashboard.test.mjs",
+    "test/library.test.mjs",
+    "test/evolution.test.mjs",
+    "test/workflow.test.mjs",
+    "test/store-index.test.mjs",
+    "test/ui-mount.test.mjs"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "pack:portable": "node scripts/build-portable.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation"]
+    }
+  }
+}

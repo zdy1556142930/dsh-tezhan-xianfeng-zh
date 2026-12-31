@@ -1,0 +1,12 @@
+{
+  "_note": "特战先锋不设总裁，只保留一位特战专家。本示例使用 2026-12-26 本机 tezhan_routes 返回的 provider/model ID；换电脑请先查询并替换；此处没有任何密钥。",
+  "expert": {
+    "id": "educator",
+    "role": "特战专家（技术教学与核验）",
+    "skills": ["任务诊断", "任务分解", "概念拆解", "事实核查", "自检复核", "综合表达"],
+    "knowledge": ["软件工程教学", "Git 基础", "官方文档核验", "证据分级与引用规范"],
+    "discipline": "软件工程",
+    "tech_stack": ["Git", "Git CLI"],
+    "model": { "provider": "deepseek-official", "model": "deepseek-v4-pro", "reasoning_effort": "high" }
+  }
+}

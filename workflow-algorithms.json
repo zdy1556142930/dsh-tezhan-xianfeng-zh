@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-28",
+  "title": "工作流算法与下载入口调研",
+  "note": "本文件记录 2026-12-28 的 12 项调研：真实仓库、许可证、目录下载入口与在本插件中对应的原生算法 id。任务开始前，主机自动获取所选的免费开源包（wheel/skill/source 到任务隔离环境，持久库优先）；仅下载固定提交或安装二进制 wheel，不执行未知构建/启动脚本。无明确许可、商业产品、超大仓库（gh-aw 约4.3GB）或 manual 项降级为原生实现，不自动下载。",
+  "items": [
+    {
+      "n": 1,
+      "title": "EvoAgentX",
+      "repo": "EvoAgentX/EvoAgentX",
+      "url": "https://github.com/EvoAgentX/EvoAgentX",
+      "downloadUrl": "https://github.com/EvoAgentX/EvoAgentX/archive/e3df900662443e94dd92141be5633b040a69a70a.zip",
+      "license": "MIT",
+      "status": "open-source",
+      "catalogId": "evoagentx--evoagentx",
+      "installMode": "python-wheel",
+      "algorithmIds": [
+        "evoagentx-evolve"
+      ],
+      "notes": "模块化生成、执行、评估并演化多智能体工作流；MIT，PyPI evoagentx 0.1.4。"
+    },
+    {
+      "n": 2,
+      "title": "AFlow",
+      "repo": "FoundationAgents/AFlow",
+      "url": "https://github.com/FoundationAgents/AFlow",
+      "downloadUrl": "https://github.com/FoundationAgents/AFlow/archive/3f457218fc716093fe53f6df8a5d5e6379d66346.zip",
+      "license": "MIT",
+      "status": "open-source",
+      "catalogId": "foundationagents--aflow",
+      "installMode": "source",
+      "algorithmIds": [
+        "aflow-mcts"
+      ],
+      "notes": "把工作流表示为代码，用 MCTS/操作符搜索与执行评测自动发现工作流；MIT。"
+    },
+    {
+      "n": 3,
+      "title": "TodoEvolve",
+      "repo": "EcthelionLiu/TodoEvolve",
+      "url": "https://github.com/EcthelionLiu/TodoEvolve",
+      "downloadUrl": "https://github.com/EcthelionLiu/TodoEvolve/archive/3a10c43c1eb6c1b73407d251d605e74695f9e302.zip",
+      "license": "未检出明确许可证（需人工核验）",
+      "status": "reference",
+      "catalogId": "ecthelionliu--todoevolve",
+      "installMode": "reference",
+      "algorithmIds": [
+        "todoevolve-meta-plan"
+      ],
+      "notes": "任务自适应元规划；仓库根未检出许可证，只登记为思路参考，不自动下载安装。"
+    },
+    {
+      "n": 4,
+      "title": "AgentForge",
+      "repo": "yashmhatre/AgentForge",
+      "url": "https://github.com/yashmhatre/AgentForge",
+      "downloadUrl": "https://github.com/yashmhatre/AgentForge/archive/00e97de9b355877553cd3aa578550423986f56a1.zip",
+      "license": "Apache-2.0",
+      "status": "open-source",
+      "catalogId": "yashmhatre--agentforge",
+      "installMode": "python-wheel",
+      "algorithmIds": [
+        "agentforge-dag-plan"
+      ],
+      "notes": "名称存在多个候选：主选 yashmhatre/AgentForge（Apache-2.0，PyPI agentforge-framework 0.2.8）；备选 Rahul1613/agentforge（MIT，agentforge-lite 0.1.2，严格 JSON DAG 规划）与论文实现 raja21068/AutoCodeAI（MIT，Docker 沙箱多 Agent）。"
+    },
+    {
+      "n": 5,
+      "title": "OctaMind（DAG + 拓扑排序）",
+      "repo": "maluskarhrishikesh-afk/OctaMind",
+      "url": "https://github.com/maluskarhrishikesh-afk/OctaMind",
+      "downloadUrl": "https://github.com/maluskarhrishikesh-afk/OctaMind/archive/27156c88f00ec9775afea1ec0e0aaa376c6d5cc8.zip",
+      "license": "Apache-2.0",
+      "status": "open-source",
+      "catalogId": "maluskarhrishikesh-afk--octamind",
+      "installMode": "source",
+      "algorithmIds": [
+        "dag-toposort"
+      ],
+      "notes": "用 DAG 与拓扑排序组织 Agent 推理；Apache-2.0；目录改为 source：任务前按固定提交下载源码到任务隔离 vendor，不执行 start.exe/Google 认证/安装脚本。原生优化器仍实现拓扑排序/传递约简。"
+    },
+    {
+      "n": 6,
+      "title": "Flash-Searcher",
+      "repo": "OPPO-PersonalAI/Flash-Searcher",
+      "url": "https://github.com/OPPO-PersonalAI/Flash-Searcher",
+      "downloadUrl": "https://github.com/OPPO-PersonalAI/Flash-Searcher/archive/844f51f70dd641647760d90dbb027d0d45c111f0.zip",
+      "license": "Apache-2.0",
+      "status": "open-source",
+      "catalogId": "oppo-personalai--flash-searcher",
+      "installMode": "source",
+      "algorithmIds": [
+        "flash-dag-parallel"
+      ],
+      "notes": "DAG 并行执行的快速 Web Agent；Apache-2.0；目录按固定提交下载源码供审阅，不自动运行。"
+    },
+    {
+      "n": 7,
+      "title": "GitHub Copilot Fusion / HydraFusion",
+      "repo": null,
+      "url": "https://github.blog/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "downloadUrl": null,
+      "license": "proprietary（商业产品）",
+      "status": "commercial-not-open-source",
+      "catalogId": null,
+      "installMode": null,
+      "algorithmIds": [
+        "copilot-fusion-routing"
+      ],
+      "notes": "未找到免费开源仓库；它是 GitHub Copilot 的多模型/工作流/推理强度路由产品。原生引擎只在注册表标注其思路（advisoryOnly），不提供下载/安装链接，不声称调用其代码。"
+    },
+    {
+      "n": 8,
+      "title": "Adaptive Routing（GitHub gh-aw）",
+      "repo": "github/gh-aw",
+      "url": "https://github.com/github/gh-aw",
+      "downloadUrl": "https://github.com/github/gh-aw/archive/8f0fbc047053990b7f9280eb7d9c8a905ccff86b.zip",
+      "license": "MIT",
+      "status": "open-source",
+      "catalogId": "github--agentic-workflows",
+      "installMode": "manual",
+      "algorithmIds": [
+        "gh-aw-adaptive-routing"
+      ],
+      "notes": "GitHub Agentic Workflows 的 Adaptive Routing；MIT；仓库约4.3GB且目录为 manual，为避免占用磁盘/带宽不自动下载，原生实现其自适应路由思路。"
+    },
+    {
+      "n": 9,
+      "title": "DAAO",
+      "repo": "AutoAgents-ai/DAAO",
+      "url": "https://github.com/AutoAgents-ai/DAAO",
+      "downloadUrl": "https://github.com/AutoAgents-ai/DAAO/archive/5e260bb9e0f9af1b196c0ef6611db7b168326b9b.zip",
+      "license": "未检出明确许可证（需人工核验）",
+      "status": "reference",
+      "catalogId": "autoagents-ai--daao",
+      "installMode": "reference",
+      "algorithmIds": [
+        "daao-difficulty-routing"
+      ],
+      "notes": "Difficulty-Aware Agentic Orchestration；仓库根未检出许可证，仅参考难度感知编排思路，不自动下载安装。"
+    },
+    {
+      "n": 10,
+      "title": "OmniNova",
+      "repo": "Superagentsys/OmniNoval",
+      "url": "https://github.com/Superagentsys/OmniNoval",
+      "downloadUrl": "https://github.com/Superagentsys/OmniNoval/archive/e9d6655d53dbf08b949f4dd79cec82c90ffc7fc9.zip",
+      "license": "未检出明确许可证（需人工核验）",
+      "status": "reference",
+      "catalogId": "superagentsys--omninoval",
+      "installMode": "reference",
+      "algorithmIds": [
+        "omninova-hierarchical"
+      ],
+      "notes": "多模态多 Agent/分层框架；仓库根未检出许可证，仅参考思路，不自动下载安装。"
+    },
+    {
+      "n": 11,
+      "title": "Orchflows",
+      "repo": "gmh5225/orchflows",
+      "url": "https://github.com/gmh5225/orchflows",
+      "downloadUrl": "https://github.com/gmh5225/orchflows/archive/2c6cb7164ec3f2cc841809c0da4d4990f781371c.zip",
+      "license": "MIT",
+      "status": "open-source",
+      "catalogId": "gmh5225--orchflows",
+      "installMode": "skill",
+      "algorithmIds": [
+        "orchflows-compose"
+      ],
+      "notes": "可组合编排技能集（MIT）；目录按固定提交安装分解/委派/调查/整合/检查等核心技能到工作区。"
+    },
+    {
+      "n": 12,
+      "title": "rein-orchestrator",
+      "repo": "dklymentiev/rein-orchestrator",
+      "url": "https://github.com/dklymentiev/rein-orchestrator",
+      "downloadUrl": "https://github.com/dklymentiev/rein-orchestrator/archive/5fdcff0254d98fe98d9e6ae6e890ce60dc7658d0.zip",
+      "license": "MIT",
+      "status": "open-source",
+      "catalogId": "dklymentiev--rein-orchestrator",
+      "installMode": "python-wheel",
+      "algorithmIds": [
+        "rein-orchestrator-gates"
+      ],
+      "notes": "多智能体工作流编排器，支持 depends_on、质量门、max_runs；MIT，PyPI rein-orchestrator 3.5.0。"
+    }
+  ]
+}
